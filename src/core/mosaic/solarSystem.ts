@@ -60,7 +60,7 @@ export const normalizeSeed = (value: unknown): number => {
 };
 
 /** Deterministyczny generator pseudolosowy (mulberry32). */
-const createRandom = (seed: number) => {
+export const createRandom = (seed: number) => {
   let state = (seed ^ 0x9e3779b9) >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;
@@ -71,7 +71,7 @@ const createRandom = (seed: number) => {
   };
 };
 
-const ellipsePath = ([cx, cy]: Point, rx: number, ry: number, rotation: number): string => {
+export const ellipsePath = ([cx, cy]: Point, rx: number, ry: number, rotation: number): string => {
   const cos = Math.cos(rotation);
   const sin = Math.sin(rotation);
   const point = (angle: number): Point => {
@@ -90,7 +90,7 @@ const ellipsePath = ([cx, cy]: Point, rx: number, ry: number, rotation: number):
   ].join(" ");
 };
 
-const ellipsePoint = ([cx, cy]: Point, rx: number, ry: number, rotation: number, angle: number): Point => {
+export const ellipsePoint = ([cx, cy]: Point, rx: number, ry: number, rotation: number, angle: number): Point => {
   const cos = Math.cos(rotation);
   const sin = Math.sin(rotation);
   const x = Math.cos(angle) * rx;

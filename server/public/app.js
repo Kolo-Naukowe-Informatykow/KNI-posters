@@ -14,7 +14,7 @@ const STATUS_LABELS = {
 const POLL_ACTIVE_MS = 1500;
 const POLL_IDLE_MS = 8000;
 /** Kompozycje techniczne, których nie pokazujemy w generatorze (zostają w Remotion Studio). */
-const HIDDEN_COMPOSITION_IDS = new Set(["PostSpotkanieBase"]);
+const HIDDEN_COMPOSITION_IDS = new Set(["PostSpotkanieBase", "PostRewind2026Strip"]);
 const PL_MONTHS = [
   "stycznia",
   "lutego",

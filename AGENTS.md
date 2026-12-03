@@ -11,7 +11,7 @@ Ten dokument definiuje standard tworzenia nowych materialow na Instagram dla Kol
 
 - Rozdzielczosc: `1080x1350`.
 - FPS: `30` (dla statycznego postu bez znaczenia, zostaje w specyfikacji Remotion).
-- Czas trwania: `durationInFrames: 1` — post jest jedna klatka.
+- Czas trwania: `durationInFrames: 1` — post jest jedna klatka (wyjątek: karuzela, patrz 3d).
 - Render: `npm run remotion:still` (PNG).
 
 ## 3. Gdzie i jak dodawac nowe materialy
@@ -62,6 +62,20 @@ Ten dokument definiuje standard tworzenia nowych materialow na Instagram dla Kol
 - Po dodaniu zdjec zaimportuj je w pliku `.post.ts` i przypisz do `slides[].imageSrc`; nie zostawiaj placeholderow w finalnym materiale bez powodu.
 - W folderze ze zdjeciami dodaj krotki `README.md` z wytycznymi (orientacja, minimalny rozmiar, prawa do wizerunku).
 - Posty o spotkaniach sa celowo bez zdjec, w stylistyce statycznego postu.
+
+
+### 3d. Karuzela
+
+- Karuzela to jedna kompozycja z `durationInFrames` równym liczbie slajdów: jedna klatka = jeden
+  slajd (`useCurrentFrame()`), a `npm run remotion:carousel` (`scripts/render-carousel.mjs`)
+  zapisuje cały zestaw PNG do `out/<materiał>/01.png`, `02.png`, ...
+- Tło karuzeli trzymaj jako jedną ciągłą wstęgę: generator `src/core/mosaic/carouselRibbon.ts`,
+  komponent `src/components/backgrounds/CarouselRibbonBackground.tsx`. Wstęga jest rozpięta
+  **w poziomie** (karuzelę przewija się w lewo i w prawo), a slajd przekazuje `slideIndex`
+  i przesuwa tylko `viewBox` — żadnych gradientów per slajd, żeby na styku kadrów nie było szwu.
+- `PostRewind2026Strip` to techniczny podgląd: wszystkie slajdy obok siebie na jednym obrazie
+  (`out/rewind/podglad-cala-karuzela.png`); jest ukryty w generatorze.
+- Wzorcowy materiał: `src/posts/post-rewind/` (kompozycja `PostRewind2026`).
 
 
 ## 3a. Nazewnictwo plikow i postow

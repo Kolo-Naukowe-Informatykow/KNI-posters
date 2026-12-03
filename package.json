@@ -7,6 +7,7 @@
     "remotion:studio": "remotion studio src/index.ts",
     "remotion:compositions": "remotion compositions src/index.ts",
     "remotion:still": "remotion still src/index.ts PostSpotkanieBase out/post-spotkanie-base.png --frame=0",
+    "remotion:carousel": "node scripts/render-carousel.mjs PostRewind2026 out/rewind",
     "serve": "node server/index.mjs",
     "icons:build": "node scripts/build-icon-pack.mjs",
     "browser:ensure": "node scripts/ensure-browser.mjs",
