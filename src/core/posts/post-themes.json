@@ -38,5 +38,13 @@
     "accent": "#c6f5b0",
     "accentSoft": "#dcf8cd",
     "glow": "#48d17a"
+  },
+  "rewind": {
+    "backgroundStart": "#2a1450",
+    "backgroundMid": "#171235",
+    "backgroundEnd": "#08070f",
+    "accent": "#ffd66b",
+    "accentSoft": "#ffeec2",
+    "glow": "#a855f7"
   }
 }

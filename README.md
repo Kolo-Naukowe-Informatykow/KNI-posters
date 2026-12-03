@@ -53,6 +53,25 @@ npm run remotion:still
 
 Kompozycje postów mają `durationInFrames: 1`, więc każda klatka wygląda tak samo — `--frame` nie ma znaczenia.
 
+### Karuzela (KNI REWIND 2026)
+
+`PostRewind2026` to karuzela: jedna klatka kompozycji = jeden slajd (`durationInFrames`
+równe liczbie slajdów), więc `--frame` wybiera slajd. Cały zestaw renderuje się jednym poleceniem:
+
+```bash
+npm run remotion:carousel   # PostRewind2026 -> out/rewind/01.png ... 09.png
+```
+
+Tło karuzeli to jedna ciągła wstęga (`src/core/mosaic/carouselRibbon.ts` +
+`src/components/backgrounds/CarouselRibbonBackground.tsx`): obraz rozpisany **w poziomie** na
+wszystkie slajdy, a slajd przesuwa tylko `viewBox`, więc przewijanie karuzeli w lewo i w prawo
+wygląda jak przesuwanie po jednej mozaice (bez szwu na styku kadrów). Teksty slajdów siedzą
+w `defaultProps` (`slides`), a liczby tymczasowe (np. `100+`, `50+`) podmienia się w jednym miejscu:
+`src/posts/post-rewind/post-rewind-2026-12-03.post.ts`.
+
+Ten sam skrypt zapisuje też `out/rewind/podglad-cala-karuzela.png` — wszystkie slajdy obok
+siebie na wspólnym tle (kompozycja techniczna `PostRewind2026Strip`, ukryta w generatorze).
+
 ## Struktura materiału
 
 Każdy materiał to trzy części:

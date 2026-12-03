@@ -7,7 +7,7 @@ import themes from "./post-themes.json";
  * od razu rozpoznawalny kolor: ogólne (niebieski), robotyka (bursztyn), Redflag (czerwień),
  * gamedev (zieleń). Paleta obejmuje też tło, żeby odróżnienie było widoczne z daleka.
  */
-export type PostThemeName = "default" | "general" | "robotics" | "cyber" | "gamedev";
+export type PostThemeName = "default" | "general" | "robotics" | "cyber" | "gamedev" | "rewind";
 
 export type PostTheme = {
   /** Trzy przystanki gradientu tła mozaiki. */
